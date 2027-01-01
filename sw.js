@@ -1,4 +1,4 @@
-const CACHE = 'junu-ai-v5';
+const CACHE = 'junu-ai-v6';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
