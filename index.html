@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>JUNU AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1020;--panel:#121b33;--panel2:#1a2747;--text:#f4f7ff;--muted:#9eaccb;--blue:#3988ff;--cyan:#37d7ee;--line:#293858}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#1a2b58 0,#0b1020 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1080px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:#0d1529;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,#39d7ee,#4365ff 60%,#8b4cff);display:grid;place-items:center;font-size:23px;font-weight:800;box-shadow:0 0 25px #367bff66}.brand strong{font-size:20px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px}
+.primary,.navbtn,.secondary,.send,.chip{border:0;border-radius:13px;padding:12px 14px}.primary{background:linear-gradient(100deg,#287cf5,#704cff);font-weight:700;box-shadow:0 8px 22px #315ce544}.nav{display:grid;gap:6px}.navbtn{background:transparent;text-align:left;color:var(--muted)}.navbtn.active,.navbtn:hover{background:var(--panel2);color:white}.sidefoot{margin-top:auto;color:var(--muted);font-size:12px;padding:8px}
+main{padding:24px;display:flex;flex-direction:column;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.top h2{font-size:16px;margin:0}.avatar{width:36px;height:36px;border-radius:50%;background:#263d70;display:grid;place-items:center}
+.view{display:none;flex:1}.view.active{display:flex;flex-direction:column}.hero{text-align:center;margin:auto auto 24px;max-width:650px}.hero .orb{width:82px;height:82px;border-radius:28px;background:linear-gradient(140deg,#1ecbe9,#375dff 65%,#8b4cff);display:grid;place-items:center;font-size:42px;margin:0 auto 20px;box-shadow:0 0 55px #387dff66}.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 8px}.gradient{background:linear-gradient(90deg,#fff,#48d9f3);background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px auto 0;max-width:650px;width:100%}.chip{background:#162443;border:1px solid var(--line);text-align:left;color:#dce7ff}.chip:hover{border-color:#3988ff}
+.chatbox{width:100%;max-width:760px;margin:20px auto 0;display:flex;flex-direction:column;gap:14px;flex:1}.messages{display:flex;flex-direction:column;gap:13px;overflow:auto;padding:6px 2px 18px;flex:1;max-height:calc(100vh - 230px)}.bubble{max-width:85%;padding:13px 15px;border-radius:17px;line-height:1.55;white-space:pre-wrap}.user{align-self:flex-end;background:linear-gradient(120deg,#286fe5,#5c55e8)}.assistant{align-self:flex-start;background:#172442;border:1px solid #293858}.composer{display:flex;gap:9px;background:#121d36;border:1px solid var(--line);padding:9px;border-radius:18px}.composer textarea{resize:none;flex:1;min-height:44px;max-height:120px;background:transparent;border:0;outline:0;color:white;padding:10px}.send{background:linear-gradient(120deg,#287cf5,#704cff);font-weight:700;padding:0 18px}
+.pagehead{margin:35px 0 18px}.pagehead h1{margin:0 0 6px}.muted{color:var(--muted)}.list{display:grid;gap:9px}.item{background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item button{background:#24375e;border:0;border-radius:9px;padding:7px 10px}.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.setting select,.setting input{background:#0d1529;color:white;border:1px solid var(--line);padding:9px;border-radius:9px}
+.notice{font-size:12px;color:#aebcda;text-align:center;margin:8px 0 0}.mobilebar{display:none}
+.item>div{min-width:0;overflow-wrap:anywhere}.acts{display:flex;gap:6px;flex-shrink:0}.bubble{overflow-wrap:anywhere}.bubble pre{background:#0b1020;padding:10px;border-radius:9px;overflow-x:auto;white-space:pre}.bubble code{font-family:monospace}
+#memInput{flex:1;min-width:0;background:#0d1529;color:white;border:1px solid var(--line);padding:11px;border-radius:11px}
+@media(max-width:720px){.app{display:block}.sidebar{display:none}main{padding:17px 14px 90px;min-height:100dvh}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0d1529;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.mobilebar button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:#6adcf4}.mobilebar span{font-size:19px}.suggestions{grid-template-columns:1fr}.hero{margin-top:55px}.messages{max-height:calc(100dvh - 245px)}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><strong>JUNU AI</strong><small>Your Personal AI Assistant</small></div></div>
+  <button class="primary" id="newChat">＋ &nbsp; New Chat</button>
+  <nav class="nav">
+    <button class="navbtn active" data-page="home">⌂ &nbsp; Home</button>
+    <button class="navbtn" data-page="history">◷ &nbsp; History</button>
+    <button class="navbtn" data-page="memory">✧ &nbsp; Memory</button>
+    <button class="navbtn" data-page="settings">⚙ &nbsp; Settings</button>
+  </nav>
+  <div class="sidefoot">Version 1.0 · Family Edition<br>Connected to JUNU AI server</div>
+</aside>
+<main>
+  <div class="top"><h2 id="topTitle">Home</h2><div class="avatar" id="avatar">J</div></div>
+  <section class="view active" id="home">
+    <div class="hero">
+      <div class="orb">✦</div>
+      <h1>Welcome to <span class="gradient">JUNU AI</span></h1>
+      <p>Your personal AI assistant. Ask questions, explore ideas, write, learn and create.</p>
+      <div class="suggestions">
+        <button class="chip" data-prompt="Explain a difficult topic in simple words.">✧ Explain something</button>
+        <button class="chip" data-prompt="Help me write a clear and friendly message.">✎ Help me write</button>
+        <button class="chip" data-prompt="Give me ideas for a useful family project.">☼ Brainstorm ideas</button>
+        <button class="chip" data-prompt="Help me solve a math problem step by step.">∑ Solve a problem</button>
+      </div>
+    </div>
+    <div class="chatbox">
+      <div class="messages" id="homeMessages"></div>
+      <form class="composer" id="homeForm"><textarea id="homeInput" placeholder="Message JUNU AI..." rows="1"></textarea><button class="send">Send ➤</button></form>
+      <p class="notice">AI can make mistakes. Do not type passwords or private information.</p>
+    </div>
+  </section>
+  <section class="view" id="chat">
+    <div class="chatbox">
+      <div class="messages" id="chatMessages"></div>
+      <form class="composer" id="chatForm"><textarea id="chatInput" placeholder="Message JUNU AI..." rows="1"></textarea><button class="send">Send ➤</button></form>
+      <p class="notice">Your conversations are saved on this device.</p>
+    </div>
+  </section>
+  <section class="view" id="history">
+    <div class="pagehead"><h1>Chat History</h1><p class="muted">Your recent conversations on this device.</p></div>
+    <div class="list" id="historyList"></div>
+  </section>
+  <section class="view" id="memory">
+    <div class="pagehead"><h1>Memory</h1><p class="muted">Manage details JUNU AI may use in future conversations.</p></div>
+    <form class="composer" id="memForm"><input id="memInput" maxlength="150" placeholder="যেমন: আমাকে সহজ বাংলায় উত্তর দেবে"><button class="send">Save</button></form>
+    <div class="list" id="memList" style="margin-top:14px"></div>
+  </section>
+  <section class="view" id="settings">
+    <div class="pagehead"><h1>Settings</h1><p class="muted">Customize your JUNU AI experience.</p></div>
+    <div class="setting"><div><b>App language</b><div class="muted">Choose your interface language</div></div><select id="language"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+    <div class="setting"><div><b>Family profile</b><div class="muted">Separate chats and memory on this phone, without passwords</div></div><div class="acts"><select id="profile"></select><button class="chip" id="addProfile">＋</button></div></div>
+    <div class="setting"><div><b>AI connection</b><div class="muted">পাসকোড দিয়ে সার্ভারে যুক্ত হয়</div></div><button class="chip" id="setCode">পাসকোড দিন</button></div>
+    <div class="setting"><div><b>Clear local chats</b><div class="muted">Delete conversations saved on this device</div></div><button id="clearChats">Clear</button></div>
+    <p class="notice">JUNU AI v1.0 · Free starter prototype</p>
+  </section>
+</main>
+</div>
+<nav class="mobilebar">
+  <button class="active" data-page="home"><span>⌂</span>Home</button>
+  <button id="newChatM"><span>＋</span>New</button>
+  <button data-page="history"><span>◷</span>History</button>
+  <button data-page="memory"><span>✧</span>Memory</button>
+  <button data-page="settings"><span>⚙</span>Settings</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const SERVER='https://junu-ai-server.rakibhosen62271.workers.dev';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const load=(k,d)=>{try{return JSON.parse(store.get(k))||d}catch(e){return d}};
+let profiles=load('junu_profiles',[{id:'',name:'আমি'}]),pid=store.get('junu_profile')||'',chats=[],mem=[],current=null,busy=false,passcode=store.get('junu_code')||'',lang=store.get('junu_lang')||'bn',view='home';
+const key=k=>k+(pid?'_'+pid:'');
+const T=(en,bn)=>lang==='bn'?bn:en;
+function loadProfile(){chats=load(key('junu_chats'),[]).filter(c=>c.messages.length);mem=load(key('junu_mem'),[]);current=null;}
+function save(){store.set(key('junu_chats'),JSON.stringify(chats));store.set(key('junu_mem'),JSON.stringify(mem));}
+function askCode(){const c=prompt(T('Enter your JUNU AI passcode','আপনার JUNU AI পাসকোড দিন'));if(c&&c.trim()){passcode=c.trim();store.set('junu_code',passcode);}return passcode;}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s){return esc(s).split('```').map((p,i)=>i%2?'<pre><code>'+p.replace(/^\w*\n/,'')+'</code></pre>':p.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^\n]+?)\*\*/g,'<b>$1</b>').replace(/^#{1,6} +(.*)$/gm,'<b>$1</b>').replace(/^(\s*)[*-] +/gm,'$1• ')).join('');}
+const titles={home:['Home','হোম'],chat:['Chat','চ্যাট'],history:['History','হিস্টরি'],memory:['Memory','মেমরি'],settings:['Settings','সেটিংস']};
+function page(n){view=n;$$('.view').forEach(x=>x.classList.toggle('active',x.id===n));$$('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===n));$('#topTitle').textContent=T(...titles[n]);if(n==='history')renderHistory();if(n==='memory')renderMem();}
+function startChat(){current=null;renderMessages();page('chat');}
+function renderMessages(){const el=$('#chatMessages');el.innerHTML=(current?.messages||[]).map(m=>`<div class="bubble ${m.role}">${m.role==='assistant'?md(m.text):esc(m.text)}</div>`).join('');el.scrollTop=el.scrollHeight;}
+async function send(text){
+  text=text.trim();
+  if(!text||busy||(!passcode&&!askCode()))return;
+  if(!current){current={id:Date.now(),title:text.slice(0,42),messages:[]};chats.unshift(current);}
+  const chat=current;
+  const past=chat.messages.filter((m,i,a)=>!m.error&&!(m.role==='user'&&a[i+1]?.error)).slice(-8);
+  while(past.length&&past[0].role!=='user')past.shift();
+  chat.messages.push({role:'user',text});
+  const answer={role:'assistant',text:T('Writing...','লিখছে...'),error:true};
+  chat.messages.push(answer);
+  const out=[...past,{role:'user',text}].map(m=>({role:m.role,text:m.text}));
+  if(mem.length)out[0].text='[আমার সম্পর্কে মনে রাখবে: '+mem.join('; ')+']\n\n'+out[0].text;
+  busy=true;page('chat');renderMessages();
+  try{
+    const res=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passcode,messages:out})});
+    const data=await res.json();
+    if(res.ok&&data.reply){answer.text=data.reply;delete answer.error;}
+    else{if(res.status===401){passcode='';store.set('junu_code','');}answer.text=T('Problem','সমস্যা')+' ('+res.status+'): '+(data.error||T('No reply','উত্তর আসেনি'));}
+  }catch(e){answer.text=T('Could not reach the server. Check your internet.','সার্ভারে যুক্ত হওয়া যায়নি। ইন্টারনেট চালু আছে কিনা দেখুন।');}
+  busy=false;save();renderMessages();
+}
+function renderHistory(){const el=$('#historyList');el.innerHTML=chats.length?chats.map(c=>`<div class="item"><div><b>${esc(c.title)}</b></div><div class="acts"><button data-open="${c.id}">${T('Open','খুলুন')}</button><button data-del="${c.id}">${T('Delete','মুছুন')}</button></div></div>`).join(''):`<p class="muted">${T('No conversations yet.','এখনো কোনো চ্যাট নেই।')}</p>`;
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{current=chats.find(c=>c.id==b.dataset.open);renderMessages();page('chat');});
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm(T('Delete this chat?','এই চ্যাটটি মুছবেন?')))return;chats=chats.filter(c=>c.id!=b.dataset.del);if(current?.id==b.dataset.del){current=null;renderMessages();}save();renderHistory();});}
+function renderMem(){const el=$('#memList');el.innerHTML=mem.map((m,i)=>`<div class="item"><div>${esc(m)}</div><button data-i="${i}">${T('Delete','মুছুন')}</button></div>`).join('');el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{mem.splice(b.dataset.i,1);save();renderMem();});}
+$('#memForm').onsubmit=e=>{e.preventDefault();const v=$('#memInput').value.trim();if(!v)return;if(mem.length>=5){alert(T('You can save up to 5.','সর্বোচ্চ ৫টি রাখা যাবে।'));return;}mem.push(v);$('#memInput').value='';save();renderMem();};
+function renderProfiles(){$('#profile').innerHTML=profiles.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('#profile').value=pid;$('#avatar').textContent=[...(profiles.find(p=>p.id===pid)?.name||'J')][0];}
+function switchProfile(id){if(busy){renderProfiles();return;}pid=id;store.set('junu_profile',pid);loadProfile();renderProfiles();renderMessages();renderMem();}
+$('#profile').onchange=e=>switchProfile(e.target.value);
+$('#addProfile').onclick=()=>{if(busy)return;const n=(prompt(T('Name','নাম লিখুন'))||'').trim();if(!n)return;const id=String(Date.now());profiles.push({id,name:n});store.set('junu_profiles',JSON.stringify(profiles));switchProfile(id);};
+const words=[['.hero h1','Welcome to <span class="gradient">JUNU AI</span>','<span class="gradient">JUNU AI</span>-এ স্বাগতম'],['.hero p','Your personal AI assistant. Ask questions, explore ideas, write, learn and create.','আপনার ব্যক্তিগত AI সহকারী। প্রশ্ন করুন, লিখুন, শিখুন।']];
+const chips=[['✧ Explain something','✧ কিছু বুঝিয়ে দাও','Explain a difficult topic in simple words.','একটি কঠিন বিষয় সহজ ভাষায় বুঝিয়ে দাও।'],['✎ Help me write','✎ লিখতে সাহায্য করো','Help me write a clear and friendly message.','একটি সুন্দর ও পরিষ্কার মেসেজ লিখতে সাহায্য করো।'],['☼ Brainstorm ideas','☼ আইডিয়া দাও','Give me ideas for a useful family project.','পরিবারের জন্য একটি দরকারি কাজের আইডিয়া দাও।'],['∑ Solve a problem','∑ অঙ্ক সমাধান করো','Help me solve a math problem step by step.','একটি অঙ্ক ধাপে ধাপে সমাধান করতে সাহায্য করো।']];
+const labels={'Home':'হোম','History':'হিস্টরি','Memory':'মেমরি','Settings':'সেটিংস','New':'নতুন','New Chat':'নতুন চ্যাট','Send ➤':'পাঠান ➤','Save':'সেভ','Chat History':'চ্যাট হিস্টরি','Your recent conversations on this device.':'এই ফোনে সেভ থাকা চ্যাট।','Manage details JUNU AI may use in future conversations.':'JUNU AI যা মনে রাখবে (প্রতিটি প্রশ্নের সাথে সার্ভারে যায়)।','Customize your JUNU AI experience.':'নিজের মতো সাজিয়ে নিন।','App language':'অ্যাপের ভাষা','Choose your interface language':'ভাষা বেছে নিন','Family profile':'ফ্যামিলি প্রোফাইল','Separate chats and memory on this phone, without passwords':'এই ফোনে আলাদা চ্যাট ও মেমরি, পাসওয়ার্ড ছাড়া','AI connection':'AI সংযোগ','Clear local chats':'সব চ্যাট মুছুন','Delete conversations saved on this device':'এই প্রোফাইলের সব চ্যাট মুছে যাবে','Clear':'মুছুন','AI can make mistakes. Do not type passwords or private information.':'AI ভুল করতে পারে। পাসওয়ার্ড বা গোপন তথ্য লিখবেন না।','Your conversations are saved on this device.':'আপনার চ্যাট এই ফোনে সেভ থাকে।'};
+const nodes=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode,s=n.nodeValue.replace(/\u00a0/g,' ').trim(),k=Object.keys(labels).find(k=>s===k||s.endsWith('  '+k));if(k&&!n.parentElement.closest('script,option,.hero'))nodes.push([n,n.nodeValue,k]);}
+function applyLang(){document.documentElement.lang=lang;nodes.forEach(([n,o,k])=>n.nodeValue=lang==='bn'?o.replace(k,labels[k]):o);words.forEach(([s,en,bn])=>$(s).innerHTML=T(en,bn));$$('[data-prompt]').forEach((b,i)=>{b.textContent=T(chips[i][0],chips[i][1]);b.dataset.prompt=T(chips[i][2],chips[i][3]);});page(view);}
+$('#language').value=lang;$('#language').onchange=e=>{lang=e.target.value;store.set('junu_lang',lang);applyLang();};
+$('#newChat').onclick=$('#newChatM').onclick=startChat;
+$$('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+['home','chat'].forEach(n=>$('#'+n+'Form').onsubmit=e=>{e.preventDefault();const box=$('#'+n+'Input'),t=box.value;if(busy||!t.trim()||(!passcode&&!askCode()))return;box.value='';if(n==='home')current=null;send(t);});
+$$('[data-prompt]').forEach(b=>b.onclick=()=>{if(!busy){current=null;send(b.dataset.prompt);}});
+$('#setCode').onclick=askCode;
+$('#clearChats').onclick=()=>{if(confirm(T('Delete all chats?','সব চ্যাট মুছবেন?'))){chats=[];current=null;save();renderMessages();}};
+loadProfile();renderProfiles();applyLang();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
