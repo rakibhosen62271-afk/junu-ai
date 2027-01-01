@@ -84,7 +84,7 @@ main{padding:24px;display:flex;flex-direction:column;min-height:100vh}.top{displ
     <div class="setting"><div><b>Clear local chats</b><div class="muted">Delete conversations saved on this device</div></div><button id="clearChats">Clear</button></div>
     <p class="notice">JUNU AI v1.0 · Free starter prototype</p>
   </section>
-<input type="file" id="picker" hidden accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.kt,.php,.c,.cpp,.sql,.xml,.log,.sh">
+<input type="file" id="picker" hidden accept="image/*,.pdf,.txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.java,.kt,.php,.c,.cpp,.sql,.xml,.log,.sh">
 </main>
 </div>
 <nav class="mobilebar">
@@ -118,6 +118,13 @@ $$('.plus').forEach(b=>b.onclick=()=>$('#picker').click());
 $('#picker').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     if(f.type.startsWith('image/')){const img=await createImageBitmap(f),s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);att={name:f.name,image:c.toDataURL('image/jpeg',.8)};}
+    else if(/\.pdf$/i.test(f.name)){if(f.size>5e6){alert('৫ MB-এর ছোট PDF দিন।');return;}
+      const L='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/',lib=await import(L+'pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=L+'pdf.worker.min.mjs';
+      const doc=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;let t='',i=1;
+      for(;i<=doc.numPages&&t.length<15000;i++){const c=await(await doc.getPage(i)).getTextContent();t+=c.items.map(x=>x.str+(x.hasEOL?'\n':'')).join('')+'\n';}
+      if(!t.trim()){alert('এই PDF-এ পড়ার মতো লেখা নেই (স্ক্যান করা ছবি হতে পারে)।');return;}
+      if(t.length>15000||i<=doc.numPages){t=t.slice(0,15000);alert('PDF বড়, তাই শুধু প্রথম অংশটা পাঠানো হবে।');}
+      att={name:f.name,text:t};}
     else{if(f.size>30000){alert('ফাইলটা বড়। ৩০ KB-এর ছোট লেখা বা কোড ফাইল দিন।');return;}const t=await f.text();if(t.includes('\u0000')){alert('এই ধরনের ফাইল এখনো পড়া যায় না।');return;}att={name:f.name,text:t};}
     showAtt();
   }catch(err){alert('ফাইলটা খোলা গেল না।');}
